@@ -31,7 +31,7 @@ The script creates email drafts for data deletion requests to:
 
 2. **Configure your information** (optional)
    
-   Open `main.applescript` and edit the hardcoded properties at the top:
+   Open `draft-email.applescript` and edit the hardcoded properties at the top:
    ```applescript
    property hardcodedName : "Your Full Name" 
    property hardcodedPersonNumber : "YYYYMMDD-XXXX"
