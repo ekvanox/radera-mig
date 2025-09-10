@@ -45,7 +45,7 @@ The script creates email drafts for data deletion requests to:
 
 ```bash
 cd /path/to/radera-mig
-osascript main.applescript
+osascript draft-email.applescript
 ```
 
 ## What Happens When You Run It
