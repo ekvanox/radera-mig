@@ -67,7 +67,7 @@ All companies must respond within **one month** according to GDPR requirements.
 ### File Permissions
 If you get permission errors:
 ```bash
-chmod +x main.applescript
+chmod +x draft-email.applescript
 ```
 
 ---
