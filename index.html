@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radera Mig - GDPR Raderingsförfrågningar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        .service-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .service-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.4);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            color: #0d47a1;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .info-box {
+            background: #e8eaf6;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+        }
+
+        .info-box li {
+            margin-bottom: 8px;
+        }
+
+        #emailServices {
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇸🇪 Radera Mig</h1>
+            <p>Automatiserad GDPR-radering från svenska datasäljare</p>
+        </div>
+
+        <div class="content">
+            <div class="info-box">
+                <h3>Om detta verktyg</h3>
+                <p>Detta verktyg hjälper dig att utöva din rätt enligt GDPR Artikel 17 (Rätt till radering) för att ta bort dina personuppgifter från svenska datamäklare och offentliga registertjänster.</p>
+                <p style="margin-top: 10px;"><strong>Företagen måste svara inom en månad enligt GDPR-kraven.</strong></p>
+            </div>
+
+            <div class="section" id="userForm">
+                <h2>1. Ange dina uppgifter</h2>
+                <div class="alert alert-info">
+                    Dina uppgifter används endast för att generera email-mallarna och sparas inte.
+                </div>
+
+                <form id="personalInfoForm">
+                    <div class="form-group">
+                        <label for="userName">Fullständigt namn *</label>
+                        <input type="text" id="userName" required placeholder="Förnamn Efternamn">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personNumber">Personnummer *</label>
+                        <input type="text" id="personNumber" required placeholder="ÅÅÅÅMMDD-XXXX">
+                        <small>Format: ÅÅÅÅMMDD-XXXX (t.ex. 19900101-1234)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userAddress">Fullständig adress *</label>
+                        <input type="text" id="userAddress" required placeholder="Gatuadress, Postnummer Stad">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">Din email-adress *</label>
+                        <input type="email" id="userEmail" required placeholder="din.email@example.com">
+                    </div>
+
+                    <button type="submit" class="btn">Skapa email-förfrågningar</button>
+                </form>
+            </div>
+
+            <div class="section" id="emailServices">
+                <h2>2. Öppna email för varje tjänst</h2>
+                <div class="alert alert-warning">
+                    Klicka på knapparna nedan för att öppna din email-app med färdiga mallar. Kontrollera innehållet innan du skickar!
+                </div>
+
+                <div class="service-card">
+                    <h3>Ratsit.se</h3>
+                    <p>Sök- och informationstjänst för personer och företag</p>
+                    <a href="#" class="btn" id="emailRatsit">Öppna email för Ratsit</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Birthday.se</h3>
+                    <p>Födelsedagspåminnelser och personinformation</p>
+                    <a href="#" class="btn" id="emailBirthday">Öppna email för Birthday</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Upplysning.se</h3>
+                    <p>Personupplysningar och kontaktinformation</p>
+                    <a href="#" class="btn" id="emailUpplysning">Öppna email för Upplysning</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Merinfo.se</h3>
+                    <p>Personinformation och kontaktuppgifter</p>
+                    <a href="#" class="btn" id="emailMerinfo">Öppna email för Merinfo</a>
+                </div>
+
+                <h2 style="margin-top: 40px;">3. Tjänster som kräver manuell hantering</h2>
+
+                <div class="service-card">
+                    <h3>Hitta.se & Eniro.se</h3>
+                    <p>Dessa tjänster kräver BankID-inloggning på deras webbplatser för att begära radering.</p>
+                    <a href="https://www.hitta.se" target="_blank" class="btn btn-secondary">Besök Hitta.se</a>
+                    <a href="https://www.eniro.se" target="_blank" class="btn btn-secondary">Besök Eniro.se</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Mrkoll.se</h3>
+                    <p>Använd webbformuläret på deras hemsida för att begära radering.</p>
+                    <a href="https://www.mrkoll.se" target="_blank" class="btn btn-secondary">Besök Mrkoll.se</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Google</h3>
+                    <p>Använd Googles formulär för borttagning av sökträffar.</p>
+                    <a href="https://www.google.com/webmasters/tools/legal-removal-request" target="_blank" class="btn btn-secondary">Google Borttagningsformulär</a>
+                </div>
+
+                <button onclick="window.location.reload()" class="btn" style="margin-top: 30px;">Börja om</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>🇸🇪 Made for Swedish Privacy Rights</strong></p>
+            <p>Detta verktyg hjälper dig att utöva dina rättigheter enligt GDPR och svensk dataskyddslag.</p>
+        </div>
+    </div>
+
+    <script>
+        // Email template function
+        function getEmailTemplate(userName, personNumber, userAddress) {
+            return `Hej!
+
+Jag vill härmed utöva min rätt till radering med stöd av artikel 17 i dataskyddsförordningen (GDPR).
+
+Mina personuppgifter:
+- Fullständigt namn: ${userName}
+- Personnummer: ${personNumber}
+- Adress: ${userAddress}
+
+Jag begär att alla personuppgifter som är kopplade till mig tas bort från era databaser och webbplatser. Detta innebär att ingen person ska kunna se information om mig, inklusive rättsliga dokument och andra uppgifter kopplade till mitt namn och personnummer, i er tjänst.
+
+Jag vill även att ni, så långt det är möjligt, uppgiftsminimerar och raderar de uppgifter ni håller om mig internt.
+
+Ni kan hitta information om era skyldigheter som personuppgiftsansvarig på Integritetsskyddsmyndighetens webbplats (www.imy.se).
+
+Jag ser fram emot ert svar på min begäran om radering så snart som möjligt, senast inom en månad.
+
+Ni får gärna kontakta mig om ni har några frågor.
+
+Med vänliga hälsningar
+${userName}`;
+        }
+
+        // Create mailto link
+        function createMailtoLink(recipient, subject, body) {
+            const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            return mailtoLink;
+        }
+
+        // Email services data
+        const emailServices = [
+            {
+                id: 'emailRatsit',
+                recipient: 'kundservice@ratsit.se',
+                subject: 'Begäran om radering av personuppgifter enligt GDPR artikel 17'
+            },
+            {
+                id: 'emailBirthday',
+                recipient: 'info@birthday.se',
+                subject: 'Begäran om borttagning från publika sök'
+            },
+            {
+                id: 'emailUpplysning',
+                recipient: 'info@upplysning.se',
+                subject: 'Begäran om radering av personuppgifter enligt GDPR'
+            },
+            {
+                id: 'emailMerinfo',
+                recipient: 'kundservice@merinfo.se',
+                subject: 'Begäran om radering av personuppgifter'
+            }
+        ];
+
+        // Form submission handler
+        document.getElementById('personalInfoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const userName = document.getElementById('userName').value.trim();
+            const personNumber = document.getElementById('personNumber').value.trim();
+            const userAddress = document.getElementById('userAddress').value.trim();
+            const userEmail = document.getElementById('userEmail').value.trim();
+
+            // Validate inputs
+            if (!userName || !personNumber || !userAddress || !userEmail) {
+                alert('Vänligen fyll i alla fält.');
+                return;
+            }
+
+            // Generate email body
+            const emailBody = getEmailTemplate(userName, personNumber, userAddress);
+
+            // Create mailto links for each service
+            emailServices.forEach(service => {
+                const mailtoLink = createMailtoLink(service.recipient, service.subject, emailBody);
+                const button = document.getElementById(service.id);
+                button.href = mailtoLink;
+            });
+
+            // Hide form and show email services
+            document.getElementById('userForm').style.display = 'none';
+            document.getElementById('emailServices').style.display = 'block';
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
